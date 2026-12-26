@@ -1,0 +1,8 @@
+body { margin: 0; font-family: system-ui, sans-serif; }
+.app { min-height: 100vh; padding: 24px; box-sizing: border-box; }
+.light { background: white; color: #111; }
+.dark { background: #222; color: white; }
+input, button { padding: 8px; margin: 4px; }
+.list { max-width: 420px; padding: 0; list-style: none; }
+.list li { display: flex; align-items: center; padding: 4px 0; }
+.list span { margin-right: auto; }
