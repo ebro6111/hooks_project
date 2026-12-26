@@ -10,3 +10,26 @@ select { padding: 8px; margin: 4px; }
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; padding: 0; list-style: none; }
 .card { border: 1px solid #888; border-radius: 8px; padding: 16px; overflow-wrap: anywhere; }
 .card input, .card select { box-sizing: border-box; width: calc(100% - 8px); }
+.light { background: #eef2ff; color: #1e1b4b; }
+.dark { background: #1e1b2e; color: #f5f3ff; }
+h1 { color: #7c3aed; }
+
+input, select, button { padding: 10px; margin: 4px; border-radius: 8px; font: inherit; }
+input, select { border: 2px solid #a5b4fc; }
+input:focus, select:focus { outline: none; border-color: #7c3aed; }
+
+.form-card { display: flex; flex-direction: column; gap: 8px; max-width: 360px; margin: 16px 0; padding: 20px; border-radius: 16px; border-top: 8px solid #7c3aed; background: white; color: #1e1b4b; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15); }
+.form-card h2 { margin: 0; text-align: center; color: #7c3aed; }
+
+button { border: none; color: white; background: #4f46e5; cursor: pointer; }
+button:hover { filter: brightness(1.15); }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn-register { background: #15803d; }
+.btn-edit { background: #1d4ed8; }
+.btn-delete { background: #dc2626; }
+.btn-cancel { background: #4b5563; }
+.btn-theme { background: #7c3aed; }
+
+.cards { background: none; }
+.card { border: none; border-radius: 12px; border-left: 8px solid #0ea5e9; background: white; color: #1e1b4b; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12); }
+.card h3 { margin-top: 0; color: #0369a1; }

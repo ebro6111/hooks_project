@@ -59,8 +59,8 @@ function StudentList({ students, onDelete, onEdit }) {
                   <option key={c}>{c}</option>
                 ))}
               </select>
-              <button>Save</button>
-              <button type="button" onClick={() => setEditingId(null)}>
+              <button className="btn-register">Save</button>
+              <button className="btn-cancel" type="button" onClick={() => setEditingId(null)}>
                 Cancel
               </button>
             </form>
@@ -69,8 +69,8 @@ function StudentList({ students, onDelete, onEdit }) {
               <h3>{student.name}</h3>
               <p>{student.email || "No email"}</p>
               <p>Course: {student.course || "Not selected"}</p>
-              <button onClick={() => startEdit(student)}>Edit</button>
-              <button onClick={() => onDelete(student.id)}>Delete</button>
+              <button className="btn-edit" onClick={() => startEdit(student)}>Edit</button>
+              <button className="btn-delete" onClick={() => onDelete(student.id)}>Delete</button>
             </>
           )}
         </li>

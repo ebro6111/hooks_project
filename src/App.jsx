@@ -65,11 +65,12 @@ function App() {
     <ThemeContext.Provider value={theme}>
       <main className={`app ${theme}`}>
         <h1>Student Manager ({students.length})</h1>
-        <button onClick={() => setTheme(theme === "light" ? "dark" : "light")}>
+        <button className="btn-theme" onClick={() => setTheme(theme === "light" ? "dark" : "light")}>
           Change theme
         </button>
 
-        <form onSubmit={addStudent}>
+        <form className="form-card" onSubmit={addStudent}>
+          <h2>Register Student</h2>
           <input
             ref={inputRef}
             value={name}
@@ -95,7 +96,7 @@ function App() {
               <option key={c}>{c}</option>
             ))}
           </select>
-          <button>Register</button>
+          <button className="btn-register">Register</button>
         </form>
 
         <input
@@ -103,7 +104,7 @@ function App() {
           onChange={(e) => setSearch(e.target.value)}
           placeholder="Search students"
         />
-        <button onClick={clearAll} disabled={students.length === 0}>
+        <button className="btn-delete" onClick={clearAll} disabled={students.length === 0}>
           Clear all
         </button>
 
