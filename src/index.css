@@ -6,3 +6,7 @@ input, button { padding: 8px; margin: 4px; }
 .list { max-width: 420px; padding: 0; list-style: none; }
 .list li { display: flex; align-items: center; padding: 4px 0; }
 .list span { margin-right: auto; }
+select { padding: 8px; margin: 4px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; padding: 0; list-style: none; }
+.card { border: 1px solid #888; border-radius: 8px; padding: 16px; overflow-wrap: anywhere; }
+.card input, .card select { box-sizing: border-box; width: calc(100% - 8px); }

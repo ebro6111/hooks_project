@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { COURSES } from "./courses.js";
 import StudentList from "./components/StudentList.jsx";
 import { ThemeContext } from "./ThemeContext.js";
 
@@ -14,6 +15,8 @@ function loadStudents() {
 function App() {
   // useState: values that change what we see on the screen
   const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [course, setCourse] = useState("");
   const [search, setSearch] = useState("");
   const [theme, setTheme] = useState("light");
   const [students, setStudents] = useState(loadStudents);
@@ -33,10 +36,15 @@ function App() {
 
   function addStudent(e) {
     e.preventDefault();
-    if (!name.trim()) return;
+    if (!name.trim() || !email.trim() || !course) return;
     // Make a new array; never push into state
-    setStudents([...students, { id: Date.now(), name: name.trim() }]);
+    setStudents([
+      ...students,
+      { id: Date.now(), name: name.trim(), email: email.trim(), course },
+    ]);
     setName("");
+    setEmail("");
+    setCourse("");
     inputRef.current.focus();
   }
 
@@ -44,8 +52,8 @@ function App() {
     setStudents(students.filter((s) => s.id !== id));
   }
 
-  function editStudent(id, newName) {
-    setStudents(students.map((s) => (s.id === id ? { ...s, name: newName } : s)));
+  function editStudent(id, changes) {
+    setStudents(students.map((s) => (s.id === id ? { ...s, ...changes } : s)));
   }
 
   function clearAll() {
@@ -67,7 +75,26 @@ function App() {
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="Student name"
+            required
           />
+          <input
+            type="email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            placeholder="Email"
+            required
+          />
+          <select
+            aria-label="Course"
+            value={course}
+            onChange={(e) => setCourse(e.target.value)}
+            required
+          >
+            <option value="">Select a course</option>
+            {COURSES.map((c) => (
+              <option key={c}>{c}</option>
+            ))}
+          </select>
           <button>Register</button>
         </form>
 
